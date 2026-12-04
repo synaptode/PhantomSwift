@@ -188,7 +188,7 @@ internal final class EnvironmentDashboardVC: UIViewController {
             grid.addArrangedSubview(btn)
         }
 
-        let note = makeNote("⚠  Language changes may require app restart to fully take effect.")
+        let note = makeNote("Note: Language changes may require app restart to fully take effect.")
         [grid, note].forEach { inner.addArrangedSubview($0) }
         contentStack.addArrangedSubview(card)
     }
@@ -218,7 +218,7 @@ internal final class EnvironmentDashboardVC: UIViewController {
         }
 
         let resetBtn = UIButton(type: .system)
-        resetBtn.setTitle("↩  RESET TO HARDWARE GPS", for: .normal)
+        resetBtn.setTitle("RESET TO HARDWARE GPS", for: .normal)
         resetBtn.setTitleColor(UIColor.Phantom.vibrantRed, for: .normal)
         resetBtn.titleLabel?.font = UIFont.systemFont(ofSize: 11, weight: .bold)
         resetBtn.contentHorizontalAlignment = .left
@@ -264,7 +264,7 @@ internal final class EnvironmentDashboardVC: UIViewController {
             ])
         } else {
             let lbl = UILabel()
-            lbl.text = isActive ? "●" : "○"
+            lbl.text = isActive ? "ON" : "OFF"
             lbl.textColor = isActive ? UIColor.Phantom.vibrantGreen : UIColor.white.withAlphaComponent(0.35)
             lbl.font = UIFont.systemFont(ofSize: 12, weight: .bold)
             lbl.textAlignment = .center
@@ -333,10 +333,10 @@ internal final class EnvironmentDashboardVC: UIViewController {
         ctrl.addTarget(self, action: #selector(thermalChanged(_:)), for: .valueChanged)
 
         let hintRow = UIStackView(); hintRow.axis = .horizontal; hintRow.distribution = .fillEqually
-        for (text, color) in [("● Safe", UIColor.white.withAlphaComponent(0.35)),
-                               ("● Warn", UIColor.Phantom.vibrantOrange),
-                               ("● Alert", UIColor.orange),
-                               ("● CRIT",  UIColor.Phantom.vibrantRed)] {
+        for (text, color) in [("Safe", UIColor.white.withAlphaComponent(0.35)),
+                               ("Warn", UIColor.Phantom.vibrantOrange),
+                               ("Alert", UIColor.orange),
+                               ("CRIT",  UIColor.Phantom.vibrantRed)] {
             let lbl = UILabel()
             lbl.text = text; lbl.font = UIFont.systemFont(ofSize: 9, weight: .semibold)
             lbl.textColor = color; lbl.textAlignment = .center
@@ -374,7 +374,7 @@ internal final class EnvironmentDashboardVC: UIViewController {
         batterySlider.thumbTintColor        = UIColor.Phantom.vibrantGreen
         batterySlider.addTarget(self, action: #selector(batterySliderChanged(_:)), for: .valueChanged)
 
-        let note = makeNote("⚠  Battery level on Simulator is always -1 (unknown). Test on physical device.")
+        let note = makeNote("Note: Battery level on Simulator is always -1 (unknown). Test on physical device.")
         [headerRow, batterySlider, note].forEach { inner.addArrangedSubview($0) }
         contentStack.addArrangedSubview(card)
     }
@@ -424,7 +424,7 @@ internal final class EnvironmentDashboardVC: UIViewController {
             }
         }
         ctrl.addTarget(self, action: #selector(uiStyleChanged(_:)), for: .valueChanged)
-        let note = makeNote("⚠  Applies to all app windows. Requires iOS 13+.")
+        let note = makeNote("Note: Applies to all app windows. Requires iOS 13+.")
         [ctrl, note].forEach { inner.addArrangedSubview($0) }
         contentStack.addArrangedSubview(card)
     }

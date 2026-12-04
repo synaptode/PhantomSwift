@@ -14,7 +14,7 @@ internal final class NetworkWaterfallVC: UIViewController {
     private let emptyStateGlow = UIView()
     private let emptyStateBackdrop = UIView()
     private let emptyStateGradientLayer = CAGradientLayer()
-    private let emptyStateIcon = UILabel()
+    private let emptyStateIcon = UIImageView()
     private let emptyStateTitle = UILabel()
     private let emptyStateMessage = UILabel()
     private let emptyStatePillStack = UIStackView()
@@ -147,9 +147,10 @@ internal final class NetworkWaterfallVC: UIViewController {
         iconOrb.translatesAutoresizingMaskIntoConstraints = false
         emptyStateCard.addSubview(iconOrb)
 
-        emptyStateIcon.text = "🌊"
-        emptyStateIcon.font = .systemFont(ofSize: 34)
-        emptyStateIcon.textAlignment = .center
+        emptyStateIcon.image = UIImage(systemName: "waveform.path.ecg")
+        emptyStateIcon.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 28, weight: .medium)
+        emptyStateIcon.tintColor = UIColor.Phantom.neonAzure
+        emptyStateIcon.contentMode = .scaleAspectFit
         emptyStateIcon.translatesAutoresizingMaskIntoConstraints = false
         iconOrb.addSubview(emptyStateIcon)
 

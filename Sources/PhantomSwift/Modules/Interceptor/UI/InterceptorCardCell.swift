@@ -7,7 +7,7 @@ internal final class InterceptorCardCell: UICollectionViewCell {
     private let containerView = UIView()
     private let glowView = UIView()
     private let iconContainer = UIView()
-    private let iconLabel = UILabel()
+    private let iconLabel = UIImageView()
     private let statePill = UILabel()
     private let typePill = UILabel()
     private let methodPill = UILabel()
@@ -45,7 +45,8 @@ internal final class InterceptorCardCell: UICollectionViewCell {
         iconContainer.backgroundColor = PhantomTheme.shared.primaryColor.withAlphaComponent(0.12)
         containerView.addSubview(iconContainer)
         
-        iconLabel.font = .systemFont(ofSize: 18)
+        iconLabel.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 16, weight: .semibold)
+        iconLabel.contentMode = .scaleAspectFit
         iconContainer.addSubview(iconLabel)
 
         [statePill, typePill, methodPill].forEach {
@@ -169,24 +170,26 @@ internal final class InterceptorCardCell: UICollectionViewCell {
         var accentColor = PhantomTheme.shared.primaryColor
         switch rule {
         case .block:
-            iconLabel.text = "🚫"
+            iconLabel.image = UIImage(systemName: "hand.raised.fill")
             accentColor = UIColor.Phantom.vibrantRed
         case .delay:
-            iconLabel.text = "⏳"
+            iconLabel.image = UIImage(systemName: "hourglass")
             accentColor = UIColor.Phantom.vibrantOrange
         case .mockResponse:
-            iconLabel.text = "🎭"
+            iconLabel.image = UIImage(systemName: "sparkles.rectangle.stack")
             accentColor = UIColor.Phantom.vibrantPurple
         case .redirect:
-            iconLabel.text = "🔀"
+            iconLabel.image = UIImage(systemName: "arrow.triangle.swap")
             accentColor = UIColor.Phantom.neonAzure
         case .modifyRequest:
-            iconLabel.text = "🛠️"
+            iconLabel.image = UIImage(systemName: "wrench.and.screwdriver")
             accentColor = UIColor.Phantom.vibrantTeal
         case .mapLocal:
-            iconLabel.text = "📂"
+            iconLabel.image = UIImage(systemName: "folder")
             accentColor = UIColor.Phantom.vibrantBrown
         }
+
+        iconLabel.tintColor = accentColor
 
         glowView.backgroundColor = accentColor
         iconContainer.backgroundColor = accentColor.withAlphaComponent(0.14)

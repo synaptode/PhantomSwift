@@ -79,7 +79,7 @@ internal final class MeasurementOverlayView: UIView {
         addSubview(hintLabel)
 
         // Done button
-        doneButton.setTitle("✕ Done", for: .normal)
+        doneButton.setTitle("Done", for: .normal)
         doneButton.titleLabel?.font = .systemFont(ofSize: 12, weight: .black)
         doneButton.tintColor = .white
         doneButton.backgroundColor = UIColor.Phantom.vibrantRed
@@ -90,7 +90,7 @@ internal final class MeasurementOverlayView: UIView {
         addSubview(doneButton)
 
         // Clear button
-        clearButton.setTitle("↺ Clear", for: .normal)
+        clearButton.setTitle("Clear", for: .normal)
         clearButton.titleLabel?.font = .systemFont(ofSize: 10, weight: .bold)
         clearButton.tintColor = UIColor.white.withAlphaComponent(0.6)
         clearButton.backgroundColor = UIColor.white.withAlphaComponent(0.08)
@@ -134,7 +134,7 @@ internal final class MeasurementOverlayView: UIView {
             secondRect = hit.convert(hit.bounds, to: self)
             drawHighlight(for: secondRect, color: UIColor.Phantom.vibrantOrange, tag: "B")
             drawMeasurements()
-            hintLabel.text = "↺ Clear to remeasure"
+            hintLabel.text = "Clear to remeasure"
         }
     }
 
@@ -222,7 +222,7 @@ internal final class MeasurementOverlayView: UIView {
         let diag = hypot(c2.x - c1.x, c2.y - c1.y)
         path.move(to: c1)
         path.addLine(to: c2)
-        addAnnotation(String(format: "⤢ %.0f pt", diag),
+        addAnnotation(String(format: "%.0f pt", diag),
                       at: CGPoint(x: (c1.x + c2.x) / 2, y: (c1.y + c2.y) / 2 - 14),
                       color: UIColor.Phantom.vibrantGreen)
 

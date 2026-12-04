@@ -84,10 +84,10 @@ internal final class GestureInspectorVC: UIViewController {
         } else if let swipe = gr as? UISwipeGestureRecognizer {
             let dir: String
             switch swipe.direction {
-            case .left:  dir = "← Left"
-            case .right: dir = "→ Right"
-            case .up:    dir = "↑ Up"
-            case .down:  dir = "↓ Down"
+            case .left:  dir = "Left"
+            case .right: dir = "Right"
+            case .up:    dir = "Up"
+            case .down:  dir = "Down"
             default:     dir = "Unknown"
             }
             desc += " (\(dir))"
@@ -124,7 +124,7 @@ extension GestureInspectorVC: UITableViewDataSource, UITableViewDelegate {
 
     func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
         let entry = entries[section]
-        let tag = entry.isTarget ? "(Selected View)" : "↑ Superview"
+        let tag = entry.isTarget ? "(Selected View)" : "Superview"
         return "\(entry.viewName) — \(tag)"
     }
 

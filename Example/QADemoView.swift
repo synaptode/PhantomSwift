@@ -40,7 +40,7 @@ struct QADemoView: View {
                     PhantomLog.critical("QA: Simulating near-crash state for bug report", tag: "QA")
                     PhantomLog.error("NilPointerException simulated at ProductListVC.loadData()", tag: "QA")
                     Thread.sleep(forTimeInterval: 0.5) // Simulate hang
-                    shortcutResult = "Crash scenario logged. Open dashboard → Console + Hang Detector."
+                    shortcutResult = "Crash scenario logged. Open dashboard -> Console + Hang Detector."
                 }
                 .foregroundColor(.red)
 
@@ -63,7 +63,7 @@ struct QADemoView: View {
 
             // MARK: App Shortcuts
             Section(header: Label("App Shortcuts", systemImage: "bolt.fill")) {
-                Text("These shortcuts are registered in PhantomExampleApp.init(). Open 'QA' → 'App Shortcuts' in dashboard to trigger them.")
+                Text("These shortcuts are registered in PhantomExampleApp.init(). Open 'QA' -> 'App Shortcuts' in dashboard to trigger them.")
                     .font(.caption).foregroundColor(.secondary)
                 ForEach([
                     ("Trigger Memory Leak", "Creates a tracked leaky NSObject"),
@@ -216,7 +216,7 @@ struct EnvironmentDemoView: View {
             }
 
             Section(header: Label("GPS Spoofing", systemImage: "location.fill")) {
-                Text("Open Phantom dashboard → 'Environment' → 'GPS Spoof Mode' to set a custom latitude/longitude.")
+                Text("Open Phantom dashboard -> 'Environment' -> 'GPS Spoof Mode' to set a custom latitude/longitude.")
                     .font(.caption).foregroundColor(.secondary)
                 Button("Log: Simulate NYC Location Check") {
                     PhantomLog.debug("GPS spoof test: requesting CLLocationManager auth", tag: "Environment")
@@ -230,7 +230,7 @@ struct EnvironmentDemoView: View {
             }
 
             Section(header: Label("Locale Simulation", systemImage: "globe")) {
-                Text("Change locale in dashboard → Environment → 'Change Locale'. Check results by observing date/number formatting in your app.")
+                Text("Change locale in dashboard -> Environment -> 'Change Locale'. Check results by observing date/number formatting in your app.")
                     .font(.caption).foregroundColor(.secondary)
                 Group {
                     localeRow("en-US")

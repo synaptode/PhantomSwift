@@ -81,10 +81,10 @@ struct AnalyticsDemoView: View {
             }
 
             Section(header: Label("Batch Scenarios", systemImage: "play.rectangle")) {
-                scenarioButton("Full Checkout Flow", subtitle: "view → cart → purchase (5 events)") {
+                scenarioButton("Full Checkout Flow", subtitle: "view -> cart -> purchase (5 events)") {
                     simulateCheckoutFlow()
                 }
-                scenarioButton("Onboarding Funnel", subtitle: "start → steps → complete (6 events)") {
+                scenarioButton("Onboarding Funnel", subtitle: "start -> steps -> complete (6 events)") {
                     simulateOnboardingFunnel()
                 }
                 scenarioButton("Feature Discovery", subtitle: "Multi-screen analytics burst") {

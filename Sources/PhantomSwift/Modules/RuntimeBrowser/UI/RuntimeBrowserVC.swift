@@ -123,7 +123,7 @@ internal final class RuntimeBrowserVC: UIViewController {
         if #available(iOS 13.0, *) {
             clearButton.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
         } else {
-            clearButton.setTitle("✕", for: .normal)
+            clearButton.setTitle("Clear", for: .normal)
             clearButton.titleLabel?.font = .systemFont(ofSize: 14, weight: .medium)
         }
         clearButton.tintColor  = UIColor.white.withAlphaComponent(0.35)

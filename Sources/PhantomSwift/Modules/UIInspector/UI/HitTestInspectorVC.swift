@@ -123,7 +123,7 @@ internal final class HitTestInspectorVC: UIViewController {
         if #available(iOS 13.0, *) {
             closeBtn.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
         } else {
-            closeBtn.setTitle("✕", for: .normal)
+            closeBtn.setTitle("Close", for: .normal)
         }
         closeBtn.tintColor = UIColor.white.withAlphaComponent(0.7)
         closeBtn.addTarget(self, action: #selector(handleClose), for: .touchUpInside)
@@ -333,10 +333,10 @@ internal final class HitTestInspectorVC: UIViewController {
 
     private func updateHintLabel(winner: UIView?) {
         if let w = winner {
-            hintLabel.text = "✓ \(String(describing: type(of: w)))"
+            hintLabel.text = "\(String(describing: type(of: w)))"
             hintLabel.textColor = UIColor.Phantom.vibrantGreen
         } else {
-            hintLabel.text = "✗ No view responds to this touch"
+            hintLabel.text = "No view responds to this touch"
             hintLabel.textColor = UIColor.Phantom.vibrantRed
         }
     }
@@ -505,7 +505,7 @@ private final class HitTestRowCell: UITableViewCell {
         let f = entry.view.frame
         frameLabel.text = String(format: "%.0f, %.0f  %@%.0f × %.0f",
                                   f.origin.x, f.origin.y,
-                                  entry.depth == 0 ? "" : "↳ ",
+                                  entry.depth == 0 ? "" : "-> ",
                                   f.width, f.height)
 
         if entry.isWinner {
@@ -519,7 +519,7 @@ private final class HitTestRowCell: UITableViewCell {
             winnerBadge.text           = "  FAIL  "
             winnerBadge.textColor      = UIColor.Phantom.vibrantRed
             winnerBadge.backgroundColor = UIColor.Phantom.vibrantRed.withAlphaComponent(0.12)
-            failLabel.text = "⛔ \(reason)"
+            failLabel.text = "\(reason)"
         } else {
             depthLine.backgroundColor  = UIColor.Phantom.neonAzure.withAlphaComponent(0.5)
             winnerBadge.text           = "  PASS  "

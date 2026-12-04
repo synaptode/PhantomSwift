@@ -873,9 +873,10 @@ internal final class RuleEditorVC: UIViewController {
         introCard.layer.borderWidth = 1
         introCard.layer.borderColor = UIColor.white.withAlphaComponent(0.06).cgColor
 
-        let icon = UILabel()
-        icon.text = "🎯"
-        icon.font = .systemFont(ofSize: 30)
+        let icon = UIImageView(image: UIImage(systemName: "scope"))
+        icon.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 28, weight: .medium)
+        icon.tintColor = PhantomTheme.shared.primaryColor
+        icon.contentMode = .scaleAspectFit
 
         let titleLabel = UILabel()
         titleLabel.text = "Design a rule with intent"

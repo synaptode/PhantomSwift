@@ -5,6 +5,17 @@ All notable changes to PhantomSwift will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-05
+
+### Changed
+- Minimum deployment target raised to iOS 15.0 across `Package.swift`, `PhantomSwift.podspec`, `PhantomSwift.xcodeproj`, `Example/`, `README.md`, and `index.html`
+- Removed all remaining emoticons, emojis, and unicode symbol glyphs across all PhantomSwift UI modules, `Example/` demo views, and `README.md`
+- Migrated remaining emoji-based icons in UI modules (Network Waterfall, Interceptor, Memory Leak, Performance, Security, Storage, and UIInspector) to native SF Symbols
+
+### Fixed
+- Added explicit `import Combine` in `Example/SwiftUIDemoView.swift` to resolve compiler warning on `Timer.publish`
+- Enabled `GENERATE_INFOPLIST_FILE` for `PhantomExampleTests` so unit tests build and run directly without extra flags
+
 ## [1.3.0] - 2026-11-08
 
 ### Added

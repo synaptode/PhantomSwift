@@ -72,7 +72,7 @@ struct NetworkDemoView: View {
                    let products = json["products"] as? [[String: Any]] {
                     results = products.compactMap { "• \($0["title"] as? String ?? "")" }
                 }
-                lastStatus = "GET /products → \(code) OK"
+                lastStatus = "GET /products -> \(code) OK"
                 PhantomLog.info("Products fetched successfully — \(code)", tag: "Network")
             }
         }.resume()
@@ -83,7 +83,7 @@ struct NetworkDemoView: View {
         URLSession.shared.dataTask(with: URL(string: "https://dummyjson.com/users/1")!) { _, resp, _ in
             DispatchQueue.main.async {
                 let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
-                lastStatus = "GET /users/1 → \(code)"
+                lastStatus = "GET /users/1 -> \(code)"
                 results = ["User fetched. Check Network module in dashboard."]
                 PhantomLog.debug("User profile response: \(code)", tag: "Network")
             }
@@ -99,9 +99,9 @@ struct NetworkDemoView: View {
         URLSession.shared.dataTask(with: req) { _, resp, _ in
             DispatchQueue.main.async {
                 let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
-                lastStatus = "POST /carts/add → \(code)"
+                lastStatus = "POST /carts/add -> \(code)"
                 results = ["Cart POST fired. Check Network module."]
-                PhantomLog.info("Add to cart → \(code)", tag: "Network")
+                PhantomLog.info("Add to cart -> \(code)", tag: "Network")
             }
         }.resume()
     }
@@ -111,7 +111,7 @@ struct NetworkDemoView: View {
         URLSession.shared.dataTask(with: URL(string: "https://dummyjson.com/this-does-not-exist")!) { _, resp, _ in
             DispatchQueue.main.async {
                 let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
-                lastStatus = "GET /invalid → \(code)"
+                lastStatus = "GET /invalid -> \(code)"
                 results = ["404 triggered. Check Network module for AI analysis."]
                 PhantomLog.error("404 Not Found on /invalid-endpoint", tag: "Network")
             }
@@ -125,7 +125,7 @@ struct NetworkDemoView: View {
         URLSession.shared.dataTask(with: req) { _, resp, _ in
             DispatchQueue.main.async {
                 let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
-                lastStatus = "GET /auth/me → \(code)"
+                lastStatus = "GET /auth/me -> \(code)"
                 results = ["401 triggered. Check Network module in dashboard."]
                 PhantomLog.error("Unauthorized — token invalid", tag: "Auth")
             }
@@ -137,7 +137,7 @@ struct NetworkDemoView: View {
         URLSession.shared.dataTask(with: URL(string: "https://httpstat.us/500")!) { _, resp, _ in
             DispatchQueue.main.async {
                 let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
-                lastStatus = "GET httpstat.us/500 → \(code)"
+                lastStatus = "GET httpstat.us/500 -> \(code)"
                 results = ["Server error triggered. Check Network module."]
                 PhantomLog.critical("Server returned 500 Internal Server Error", tag: "Network")
             }
@@ -162,7 +162,7 @@ struct NetworkDemoView: View {
         }
         group.notify(queue: .main) {
             isLoading = false
-            results = urls.map { "✓ \($0.components(separatedBy: "/").last ?? "")" }
+            results = urls.map { "Done: \($0.components(separatedBy: "/").last ?? "")" }
             lastStatus = "5 concurrent requests complete"
             PhantomLog.info("All concurrent requests completed", tag: "Network")
         }
@@ -209,7 +209,7 @@ struct InterceptorDemoView: View {
             }
 
             Section(header: Label("Redirect Request", systemImage: "arrow.triangle.branch")) {
-                Button("Redirect /products/1 → /products/2") { redirectRequest() }
+                Button("Redirect /products/1 -> /products/2") { redirectRequest() }
                     .foregroundColor(.purple)
             }
 
@@ -231,7 +231,7 @@ struct InterceptorDemoView: View {
 
     private func fetchMocked() {
         resultText = "Fetching mocked response..."
-        activeRuleLabel = "mockResponse → /products/999"
+        activeRuleLabel = "mockResponse -> /products/999"
         PhantomLog.debug("Fetching mocked endpoint /products/999", tag: "Interceptor")
         URLSession.shared.dataTask(with: URL(string: "https://dummyjson.com/products/999")!) { data, resp, _ in
             DispatchQueue.main.async {
@@ -242,7 +242,7 @@ struct InterceptorDemoView: View {
                 } else {
                     resultText = "Data received — HTTP \(code). Check Interceptor module."
                 }
-                PhantomLog.info("Mock response received → HTTP \(code)", tag: "Interceptor")
+                PhantomLog.info("Mock response received -> HTTP \(code)", tag: "Interceptor")
             }
         }.resume()
     }
@@ -250,7 +250,7 @@ struct InterceptorDemoView: View {
     private func blockPosts() {
         PhantomInterceptor.shared.clear()
         PhantomInterceptor.shared.add(rule: .block(urlPattern: "dummyjson.com/posts"))
-        activeRuleLabel = "block → /posts"
+        activeRuleLabel = "block -> /posts"
         resultText = "Block rule added. Fetching /posts..."
         PhantomLog.warning("Block rule added for /posts", tag: "Interceptor")
         URLSession.shared.dataTask(with: URL(string: "https://dummyjson.com/posts")!) { _, _, err in
@@ -264,7 +264,7 @@ struct InterceptorDemoView: View {
     private func delayRequest() {
         PhantomInterceptor.shared.clear()
         PhantomInterceptor.shared.add(rule: .delay(urlPattern: "dummyjson.com/todos", seconds: 2.0))
-        activeRuleLabel = "delay 2s → /todos"
+        activeRuleLabel = "delay 2s -> /todos"
         resultText = "Fetching /todos with 2s delay..."
         PhantomLog.debug("Delay rule added for /todos", tag: "Interceptor")
         let start = Date()
@@ -282,9 +282,9 @@ struct InterceptorDemoView: View {
     private func redirectRequest() {
         PhantomInterceptor.shared.clear()
         PhantomInterceptor.shared.add(rule: .redirect(from: "dummyjson.com/products/1", to: "https://dummyjson.com/products/2"))
-        activeRuleLabel = "redirect /products/1 → /products/2"
+        activeRuleLabel = "redirect /products/1 -> /products/2"
         resultText = "Fetching /products/1 (will redirect)..."
-        PhantomLog.info("Redirect rule: /products/1 → /products/2", tag: "Interceptor")
+        PhantomLog.info("Redirect rule: /products/1 -> /products/2", tag: "Interceptor")
         URLSession.shared.dataTask(with: URL(string: "https://dummyjson.com/products/1")!) { data, _, _ in
             DispatchQueue.main.async {
                 if let data, let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],

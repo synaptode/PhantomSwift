@@ -49,8 +49,8 @@ internal final class HeapSnapshotVC: UIViewController {
         toolbar.backgroundColor = PhantomTheme.shared.surfaceColor
         toolbar.translatesAutoresizingMaskIntoConstraints = false
 
-        configButton(baseBtn,    title: "📷  Set Baseline", color: UIColor.Phantom.neonAzure)
-        configButton(compareBtn, title: "🔍  Compare Now",  color: UIColor.Phantom.vibrantGreen)
+        configButton(baseBtn,    title: "Set Baseline", color: UIColor.Phantom.neonAzure)
+        configButton(compareBtn, title: "Compare Now",  color: UIColor.Phantom.vibrantGreen)
         compareBtn.isEnabled = false
         baseBtn.addTarget(self, action: #selector(captureBaseline), for: .touchUpInside)
         compareBtn.addTarget(self, action: #selector(compareNow), for: .touchUpInside)
@@ -234,7 +234,7 @@ extension HeapSnapshotVC: UITableViewDataSource, UITableViewDelegate {
 
     func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
         guard !rows.isEmpty else { return nil }
-        return "\(filteredRows.count) classes  (sorted by Δ)"
+        return "\(filteredRows.count) classes  (sorted by delta)"
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -373,7 +373,7 @@ private final class DeltaCell: UITableViewCell {
             fillColor  = UIColor.Phantom.vibrantGreen
             badgeColor = UIColor.Phantom.vibrantGreen
         } else {
-            deltaText  = " ±0 "
+            deltaText  = " 0 "
             fillColor  = PhantomTheme.shared.textColor.withAlphaComponent(0.2)
             badgeColor = PhantomTheme.shared.textColor.withAlphaComponent(0.4)
         }

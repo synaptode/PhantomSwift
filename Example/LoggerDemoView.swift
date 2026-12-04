@@ -41,16 +41,16 @@ struct LoggerDemoView: View {
             }
 
             Section(header: Label("Scenario Simulations", systemImage: "play.circle")) {
-                scenarioButton("Auth Flow", subtitle: "Login → token → profile fetch") {
+                scenarioButton("Auth Flow", subtitle: "Login -> token -> profile fetch") {
                     simulateAuthFlow()
                 }
-                scenarioButton("Network Error Cascade", subtitle: "Retry → timeout → fallback") {
+                scenarioButton("Network Error Cascade", subtitle: "Retry -> timeout -> fallback") {
                     simulateNetworkCascade()
                 }
-                scenarioButton("Checkout Flow", subtitle: "Cart → payment → confirmation") {
+                scenarioButton("Checkout Flow", subtitle: "Cart -> payment -> confirmation") {
                     simulateCheckout()
                 }
-                scenarioButton("App Launch Sequence", subtitle: "Config → auth → data prefetch") {
+                scenarioButton("App Launch Sequence", subtitle: "Config -> auth -> data prefetch") {
                     simulateAppLaunch()
                 }
                 scenarioButton("Crash Investigation", subtitle: "Warning chain leading to critical") {

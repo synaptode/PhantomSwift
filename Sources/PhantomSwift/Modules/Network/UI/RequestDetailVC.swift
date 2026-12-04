@@ -185,7 +185,7 @@ internal final class RequestDetailVC: UIViewController {
     }
 
     private func showBody() {
-        var text = "── REQUEST BODY ──\n\n"
+        var text = "=== REQUEST BODY ===\n\n"
         if let body = request.body {
             text += body.prettyJSON ?? "<Non-JSON Body>"
         } else {
@@ -193,7 +193,7 @@ internal final class RequestDetailVC: UIViewController {
         }
 
         if let response = request.response {
-            text += "\n\n── RESPONSE BODY ──\n\n"
+            text += "\n\n=== RESPONSE BODY ===\n\n"
             if let body = response.body {
                 text += body.prettyJSON ?? "<Non-JSON Body>"
             } else {
@@ -210,7 +210,7 @@ internal final class RequestDetailVC: UIViewController {
         }
 
         var lines: [String] = []
-        lines.append("── GRAPHQL OPERATION ──")
+        lines.append("=== GRAPHQL OPERATION ===")
         lines.append("Type: \(gql.operationType.rawValue)")
         if let name = gql.operationName {
             lines.append("Name: \(name)")
@@ -218,7 +218,7 @@ internal final class RequestDetailVC: UIViewController {
         if gql.hasErrors {
             lines.append("Status: ERRORS DETECTED (\(gql.errors.count))")
             lines.append("")
-            lines.append("── GRAPHQL ERRORS ──")
+            lines.append("=== GRAPHQL ERRORS ===")
             for (idx, err) in gql.errors.enumerated() {
                 lines.append("\(idx + 1). \(err)")
             }
@@ -228,20 +228,20 @@ internal final class RequestDetailVC: UIViewController {
 
         if let vars = gql.variablesString, !vars.isEmpty {
             lines.append("")
-            lines.append("── VARIABLES ──")
+            lines.append("=== VARIABLES ===")
             lines.append(vars)
         }
 
         if let query = gql.query, !query.isEmpty {
             lines.append("")
-            lines.append("── QUERY / MUTATION ──")
+            lines.append("=== QUERY / MUTATION ===")
             lines.append(query)
         }
 
         if let responseBody = request.response?.body,
            let pretty = responseBody.prettyJSON {
             lines.append("")
-            lines.append("── RESPONSE DATA ──")
+            lines.append("=== RESPONSE DATA ===")
             lines.append(pretty)
         }
 

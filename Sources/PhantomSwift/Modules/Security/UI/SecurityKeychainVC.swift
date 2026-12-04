@@ -321,7 +321,7 @@ extension SecurityKeychainVC: UISearchBarDelegate {
 private final class KeychainItemCell: UITableViewCell {
     static let reuseID = "KeychainItemCell"
 
-    private let lockIcon     = UILabel()
+    private let lockIcon     = UIImageView()
     private let serviceLabel = UILabel()
     private let accountLabel = UILabel()
     private let groupLabel   = UILabel()
@@ -337,8 +337,10 @@ private final class KeychainItemCell: UITableViewCell {
         backgroundColor = .clear
         selectionStyle  = .default
 
-        lockIcon.text      = "🔑"
-        lockIcon.font      = .systemFont(ofSize: 22)
+        lockIcon.image     = UIImage(systemName: "key.fill")
+        lockIcon.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 18, weight: .medium)
+        lockIcon.tintColor = PhantomTheme.shared.primaryColor
+        lockIcon.contentMode = .scaleAspectFit
         lockIcon.translatesAutoresizingMaskIntoConstraints = false
 
         serviceLabel.font      = .systemFont(ofSize: 13, weight: .bold)

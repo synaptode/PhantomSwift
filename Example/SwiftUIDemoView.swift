@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 import PhantomSwift
 
 // MARK: - SwiftUI Render Tracker Demo
@@ -61,7 +62,7 @@ struct SwiftUIDemoView: View {
                                 .background(Color.blue.opacity(0.15))
                                 .cornerRadius(6)
                                 .onTapGesture { PhantomLog.debug("Unlabeled image tapped", tag: "A11y") }
-                            Text("← No accessibilityLabel")
+                            Text("No accessibilityLabel")
                                 .font(.caption).foregroundColor(.orange)
                         }
 
@@ -71,7 +72,7 @@ struct SwiftUIDemoView: View {
                                 .frame(width: 20, height: 20)
                                 .background(Color.red)
                                 .cornerRadius(4)
-                            Text("← Touch target 20×20 (< 44pt min)")
+                            Text("Touch target 20×20 (< 44pt min)")
                                 .font(.caption).foregroundColor(.orange)
                         }
 
@@ -83,7 +84,7 @@ struct SwiftUIDemoView: View {
                                 .padding(6)
                                 .background(Color.white.opacity(0.05))
                                 .cornerRadius(4)
-                            Text("← Low contrast").font(.caption).foregroundColor(.orange)
+                            Text("Low contrast").font(.caption).foregroundColor(.orange)
                         }
                     }
                     .padding(.top, 4)
@@ -265,7 +266,7 @@ struct AccessibilityDemoView: View {
                                     .background(Color.yellow.opacity(0.3))
                                     .cornerRadius(6)
                             }
-                            Text("← No accessibility label (button)")
+                            Text("No accessibility label (button)")
                                 .font(.caption).foregroundColor(.orange)
                         }
 
@@ -274,7 +275,7 @@ struct AccessibilityDemoView: View {
                             Button("X") {}
                                 .frame(width: 15, height: 15)
                                 .background(Color.red.opacity(0.8))
-                            Text("← 15×15pt touch target")
+                            Text("15×15pt touch target")
                                 .font(.caption).foregroundColor(.orange)
                         }
 
@@ -285,7 +286,7 @@ struct AccessibilityDemoView: View {
                                 .background(Color.green.opacity(0.3))
                                 .cornerRadius(8)
                                 .accessibilityLabel("Add item to shopping cart")
-                            Text("← Correct")
+                            Text("Correct")
                                 .font(.caption).foregroundColor(.green)
                         }
                     }

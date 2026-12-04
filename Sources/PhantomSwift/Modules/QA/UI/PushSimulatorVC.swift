@@ -208,7 +208,7 @@ internal final class PushSimulatorVC: UITableViewController {
             let wrapper = UIView()
             wrapper.backgroundColor = PhantomTheme.shared.backgroundColor
             let label = UILabel()
-            label.text          = "Tap to edit  ·  Swipe left to delete  ·  Tap ↗ to fire"
+            label.text          = "Tap to edit  ·  Swipe left to delete  ·  Tap send icon to fire"
             label.font          = .systemFont(ofSize: 11, weight: .regular)
             label.textColor     = UIColor.white.withAlphaComponent(0.25)
             label.numberOfLines = 0
@@ -450,7 +450,7 @@ private final class PushTemplateCell: UITableViewCell {
         var parts: [String] = []
         if !template.title.isEmpty { parts.append(template.title) }
         if !template.body.isEmpty  { parts.append(template.body) }
-        if template.delay > 0      { parts.append("⏱ \(Int(template.delay))s delay") }
+        if template.delay > 0      { parts.append("\(Int(template.delay))s delay") }
         subtitleLabel.text    = parts.joined(separator: "  ·  ")
         subtitleLabel.isHidden = parts.isEmpty
 

@@ -274,20 +274,20 @@ private final class LayoutConflictDetailVC: UIViewController {
 
     private func renderContent() {
         var text = """
-╔══════════════════════════════════════
-║  PHANTOM — AUTO LAYOUT CONFLICT
-╠══════════════════════════════════════
-║  Date:  \(LayoutConflictDetailVC.dateFormatter.string(from: entry.date))
-║  View:  \(entry.viewClass ?? "unknown")
-║  Constraints: \(entry.constraints.count)
-╠══════════════════════════════════════
-║  FULL MESSAGE
-╚══════════════════════════════════════
+======================================
+PHANTOM - AUTO LAYOUT CONFLICT
+--------------------------------------
+Date:  \(LayoutConflictDetailVC.dateFormatter.string(from: entry.date))
+View:  \(entry.viewClass ?? "unknown")
+Constraints: \(entry.constraints.count)
+--------------------------------------
+FULL MESSAGE
+======================================
 \(entry.message)
 
-══════════════════════════════════════
+======================================
 STACK TRACE (detection point)
-══════════════════════════════════════\n
+======================================\n
 """
         text += entry.callStack.joined(separator: "\n")
         textView.text = text

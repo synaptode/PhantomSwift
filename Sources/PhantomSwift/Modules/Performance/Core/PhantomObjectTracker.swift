@@ -57,7 +57,7 @@ public final class PhantomObjectTracker {
             
             // Attach a watcher to detect deallocation
             let watcher = DeallocWatcher { [weak self] in
-                print("♻️ [PhantomSwift] Deallocated: \(className) (\(address))")
+                print("[PhantomSwift] Deallocated: \(className) (\(address))")
                 self?.objectDidDeallocate(id: id)
             }
             

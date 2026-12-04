@@ -158,12 +158,12 @@ internal final class ObjectRetainGraphVC: UIViewController {
         addrLbl.textColor = UIColor.Phantom.neonAzure
 
         let rcLbl = UILabel()
-        rcLbl.text      = "Retain count ≈ \(leak.retainCount)"
+        rcLbl.text      = "Retain count ~ \(leak.retainCount)"
         rcLbl.font      = .systemFont(ofSize: 11)
         rcLbl.textColor = UIColor.Phantom.electricIndigo
 
         let hintLbl = UILabel()
-        hintLbl.text          = "⚠️ Orange = likely retain cycle source  •  Red = object ref  •  Tap to copy"
+        hintLbl.text          = "Orange = likely retain cycle source  •  Red = object ref  •  Tap to copy"
         hintLbl.font          = .systemFont(ofSize: 10)
         hintLbl.textColor     = PhantomTheme.shared.textColor.withAlphaComponent(0.4)
         hintLbl.numberOfLines = 2
@@ -244,7 +244,7 @@ private final class RetainNodeCell: UITableViewCell {
     private let typeTag   = PaddedTagLabel()
     private let propLabel = UILabel()
     private let valueLabel = UILabel()
-    private let cycleIcon  = UILabel()
+    private let cycleIcon  = UIImageView()
 
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -271,10 +271,10 @@ private final class RetainNodeCell: UITableViewCell {
         valueLabel.numberOfLines = 2
         valueLabel.translatesAutoresizingMaskIntoConstraints = false
 
-        cycleIcon.font      = .systemFont(ofSize: 16)
-        cycleIcon.textColor = UIColor.Phantom.vibrantOrange
-        cycleIcon.text      = "⚠️"
-        cycleIcon.isHidden  = true
+        cycleIcon.image       = UIImage(systemName: "exclamationmark.triangle.fill")
+        cycleIcon.tintColor   = UIColor.Phantom.vibrantOrange
+        cycleIcon.contentMode = .scaleAspectFit
+        cycleIcon.isHidden    = true
         cycleIcon.translatesAutoresizingMaskIntoConstraints = false
 
         [typeTag, propLabel, valueLabel, cycleIcon].forEach { contentView.addSubview($0) }

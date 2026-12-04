@@ -93,7 +93,7 @@ public final class PhantomHangDetector {
             self.lock.unlock()
 
             NotificationCenter.default.post(name: NSNotification.Name("PhantomHangDetected"), object: nil)
-            print("⚠️ [PhantomSwift] Main thread hang detected in \(screenName): \(String(format: "%.2f", duration))s")
+            print("[PhantomSwift] Main thread hang detected in \(screenName): \(String(format: "%.2f", duration))s")
         }
     }
 

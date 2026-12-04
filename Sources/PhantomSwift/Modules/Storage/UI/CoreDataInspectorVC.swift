@@ -546,7 +546,7 @@ private final class CoreDataRecordDetailVC: UIViewController {
         let text = keys.map { "\($0): \(record[$0] ?? "")" }.joined(separator: "\n")
         UIPasteboard.general.string = text
         let banner = UILabel()
-        banner.text = " ✓ Copied "
+        banner.text = " Copied "
         banner.backgroundColor = UIColor.Phantom.vibrantGreen
         banner.textColor = .white
         banner.font = .systemFont(ofSize: 13, weight: .bold)

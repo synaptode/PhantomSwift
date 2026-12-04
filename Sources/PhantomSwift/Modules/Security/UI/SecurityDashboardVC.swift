@@ -22,7 +22,7 @@ internal final class SecurityDashboardVC: UIViewController {
         view.backgroundColor = .black
 
         navigationItem.rightBarButtonItem = UIBarButtonItem(
-            title: "🔑 Keychain",
+            title: "Keychain",
             style: .plain,
             target: self,
             action: #selector(openKeychain)

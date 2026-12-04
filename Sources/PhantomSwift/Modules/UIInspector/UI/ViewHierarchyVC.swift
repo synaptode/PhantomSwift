@@ -162,7 +162,7 @@ internal final class ViewHierarchyVC: PhantomTableVC {
     @objc private func exportHierarchy() {
         var lines: [String] = ["View Hierarchy — PhantomSwift", "Date: \(Date())", ""]
         func appendNode(_ node: TreeNode, indent: Int) {
-            let prefix = String(repeating: "  ", count: indent) + (indent > 0 ? "└─ " : "")
+            let prefix = String(repeating: "  ", count: indent) + (indent > 0 ? "|- " : "")
             var info = "\(prefix)\(node.className)"
             info += " [\(Int(node.view.frame.width))×\(Int(node.view.frame.height))]"
             if node.view.isHidden { info += " (hidden)" }
@@ -234,7 +234,7 @@ extension ViewHierarchyVC: UISearchBarDelegate {
 private final class HierarchyNodeCell: UITableViewCell {
     private let depthBar = UIView()
     private let chevronBtn = UIButton(type: .system)
-    private let iconLabel = UILabel()
+    private let iconLabel = UIImageView()
     private let nameLabel = UILabel()
     private let sizeLabel = UILabel()
     private let childBadge = UILabel()
@@ -263,7 +263,9 @@ private final class HierarchyNodeCell: UITableViewCell {
         contentView.addSubview(chevronBtn)
         chevronBtn.translatesAutoresizingMaskIntoConstraints = false
 
-        iconLabel.font = .systemFont(ofSize: 14)
+        iconLabel.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 12, weight: .medium)
+        iconLabel.tintColor = PhantomTheme.shared.primaryColor
+        iconLabel.contentMode = .scaleAspectFit
         contentView.addSubview(iconLabel)
         iconLabel.translatesAutoresizingMaskIntoConstraints = false
 
@@ -303,6 +305,8 @@ private final class HierarchyNodeCell: UITableViewCell {
 
             iconLabel.leadingAnchor.constraint(equalTo: chevronBtn.trailingAnchor, constant: 2),
             iconLabel.centerYAnchor.constraint(equalTo: contentView.centerYAnchor),
+            iconLabel.widthAnchor.constraint(equalToConstant: 18),
+            iconLabel.heightAnchor.constraint(equalToConstant: 18),
 
             nameLabel.leadingAnchor.constraint(equalTo: iconLabel.trailingAnchor, constant: 6),
             nameLabel.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 10),
@@ -357,7 +361,7 @@ private final class HierarchyNodeCell: UITableViewCell {
             chevronBtn.isHidden = true
         }
 
-        iconLabel.text = iconForView(node.view)
+        iconLabel.image = UIImage(systemName: iconForView(node.view))
         nameLabel.text = node.className
 
         let w = Int(node.view.frame.width)
@@ -383,17 +387,17 @@ private final class HierarchyNodeCell: UITableViewCell {
     }
 
     private func iconForView(_ view: UIView) -> String {
-        if view is UIButton { return "🔘" }
-        if view is UILabel { return "📝" }
-        if view is UIImageView { return "🖼" }
-        if view is UIScrollView { return "📜" }
-        if view is UITextField || view is UITextView { return "⌨️" }
-        if view is UIStackView { return "📐" }
-        if view is UITableView || view is UICollectionView { return "📋" }
-        if view is UISwitch { return "🔀" }
-        if view is UISlider { return "🎚" }
-        if view.subviews.count > 0 { return "📦" }
-        return "⬜️"
+        if view is UIButton { return "capsule" }
+        if view is UILabel { return "textformat" }
+        if view is UIImageView { return "photo" }
+        if view is UIScrollView { return "scroll" }
+        if view is UITextField || view is UITextView { return "keyboard" }
+        if view is UIStackView { return "square.split.2x1" }
+        if view is UITableView || view is UICollectionView { return "list.bullet.rectangle" }
+        if view is UISwitch { return "switch.2" }
+        if view is UISlider { return "slider.horizontal.3" }
+        if view.subviews.count > 0 { return "square.stack" }
+        return "square"
     }
 }
 #endif

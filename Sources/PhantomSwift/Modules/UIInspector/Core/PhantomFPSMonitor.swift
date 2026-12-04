@@ -465,10 +465,10 @@ internal final class FPSDetailVC: UIViewController {
         if #available(iOS 11.0, *) {
             let ts: String
             switch ProcessInfo.processInfo.thermalState {
-            case .nominal: ts = "Nominal ●"
-            case .fair:    ts = "Fair ●"
-            case .serious: ts = "Serious ●"
-            case .critical:ts = "Critical ●"
+            case .nominal: ts = "Nominal"
+            case .fair:    ts = "Fair"
+            case .serious: ts = "Serious"
+            case .critical:ts = "Critical"
             @unknown default: ts = "Unknown"
             }
             rows.append(("Thermal State", ts))
@@ -672,8 +672,8 @@ private final class FPSGraphView: UIView {
         ]
 
         "HISTORY".draw(at: CGPoint(x: 16, y: 12), withAttributes: titleAttr)
-        "■ FPS".draw(at: CGPoint(x: rect.width - 80, y: 12), withAttributes: legendFPSAttr)
-        "■ CPU".draw(at: CGPoint(x: rect.width - 40, y: 12), withAttributes: legendCPUAttr)
+        "FPS".draw(at: CGPoint(x: rect.width - 70, y: 12), withAttributes: legendFPSAttr)
+        "CPU".draw(at: CGPoint(x: rect.width - 36, y: 12), withAttributes: legendCPUAttr)
 
         // Grid lines
         let plotRect = rect.inset(by: UIEdgeInsets(top: 30, left: 16, bottom: 12, right: 16))

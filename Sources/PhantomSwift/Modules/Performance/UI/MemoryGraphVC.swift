@@ -216,7 +216,7 @@ private final class MemoryObjectCell: UITableViewCell {
     func configure(with obj: PhantomTrackedObject) {
         titleLabel.text = obj.className
         addressLabel.text = obj.address
-        locationLabel.text = "📍 \(obj.file):\(obj.line)"
+        locationLabel.text = "\(obj.file):\(obj.line)"
         
         timeLabel.text = "Tracked at \(MemoryObjectCell.dateFormatter.string(from: obj.timestamp))"
         

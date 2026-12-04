@@ -265,7 +265,7 @@ internal final class ClassDetailVC: UIViewController {
     private func updateHeader() {
         guard let info = classInfo else { return }
         if let superName = info.superclassName {
-            superLabel.text = "▸ \(superName)"
+            superLabel.text = "Inherits: \(superName)"
         } else {
             superLabel.text = "Root class"
         }
@@ -493,7 +493,7 @@ private final class RuntimeDetailCell: UITableViewCell {
             tokenLabel.text = "@prop"
             textLbl.text    = String(text.dropFirst("@property ".count))
         } else {
-            tokenLabel.text = "→"
+            tokenLabel.text = "-"
             textLbl.text    = text
         }
     }

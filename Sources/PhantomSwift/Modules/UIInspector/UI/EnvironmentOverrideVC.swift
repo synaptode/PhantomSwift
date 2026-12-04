@@ -222,8 +222,8 @@ internal final class EnvironmentOverrideVC: UITableViewController {
             switch ProcessInfo.processInfo.thermalState {
             case .nominal: ts = ("Nominal", UIColor.Phantom.vibrantGreen)
             case .fair:    ts = ("Fair", UIColor.Phantom.vibrantOrange)
-            case .serious: ts = ("Serious ⚠", UIColor.Phantom.vibrantOrange)
-            case .critical: ts = ("Critical ⛔", UIColor.Phantom.vibrantRed)
+            case .serious: ts = ("Serious", UIColor.Phantom.vibrantOrange)
+            case .critical: ts = ("Critical", UIColor.Phantom.vibrantRed)
             @unknown default: ts = ("Unknown", UIColor.white.withAlphaComponent(0.4))
             }
             rows.append(EnvRow(

@@ -136,7 +136,7 @@ struct MemoryLeakDemoView: View {
             }
 
             Section(header: Label("Create Leaky Objects", systemImage: "exclamationmark.triangle.fill")) {
-                demoButton("Create 1 Leaky NSObject", subtitle: "Strong-retained → tracked", color: .red) {
+                demoButton("Create 1 Leaky NSObject", subtitle: "Strong-retained -> tracked", color: .red) {
                     let obj = NSObject()
                     leakyObjects.append(obj)
                     PhantomObjectTracker.shared.track(obj, name: "LeakyObject_\(leakyObjects.count)")
@@ -152,7 +152,7 @@ struct MemoryLeakDemoView: View {
                     trackedCount = PhantomObjectTracker.shared.trackedObjects.count
                     PhantomLog.warning("5 batch leaky objects created", tag: "MemoryLeak")
                 }
-                demoButton("Create Retain Cycle", subtitle: "Class A → B → A (circular)", color: .red) {
+                demoButton("Create Retain Cycle", subtitle: "Class A -> B -> A (circular)", color: .red) {
                     createRetainCycle()
                 }
             }
@@ -206,7 +206,7 @@ struct MemoryLeakDemoView: View {
         PhantomObjectTracker.shared.track(b, name: "RetainCycle_NodeB")
         leakyObjects.append(contentsOf: [a, b] as [AnyObject])
         trackedCount = PhantomObjectTracker.shared.trackedObjects.count
-        PhantomLog.error("Retain cycle created: NodeA ↔ NodeB", tag: "MemoryLeak")
+        PhantomLog.error("Retain cycle created: NodeA <-> NodeB", tag: "MemoryLeak")
     }
 }
 

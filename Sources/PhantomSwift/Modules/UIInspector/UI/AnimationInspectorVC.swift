@@ -194,13 +194,13 @@ internal final class AnimationInspectorVC: UIViewController {
         controlPanel.addSubview(maxLbl)
 
         // Pause / Resume
-        styleControlBtn(pauseButton, title: "⏸  Pause", color: UIColor.Phantom.vibrantOrange)
+        styleControlBtn(pauseButton, title: "Pause", color: UIColor.Phantom.vibrantOrange)
         pauseButton.addTarget(self, action: #selector(togglePause), for: .touchUpInside)
         pauseButton.translatesAutoresizingMaskIntoConstraints = false
         controlPanel.addSubview(pauseButton)
 
         // Reset speed
-        styleControlBtn(resetButton, title: "↺ Reset 1x", color: UIColor.Phantom.vibrantGreen)
+        styleControlBtn(resetButton, title: "Reset 1x", color: UIColor.Phantom.vibrantGreen)
         resetButton.addTarget(self, action: #selector(resetSpeed), for: .touchUpInside)
         resetButton.translatesAutoresizingMaskIntoConstraints = false
         controlPanel.addSubview(resetButton)
@@ -304,7 +304,7 @@ internal final class AnimationInspectorVC: UIViewController {
         isPaused = false
         let speed = speedSlider.value
         speedLabel.text = String(format: "%.2fx", speed)
-        pauseButton.setTitle("⏸  Pause", for: .normal)
+        pauseButton.setTitle("Pause", for: .normal)
 
         // If was paused, resume first
         if targetView.layer.speed == 0 {
@@ -325,7 +325,7 @@ internal final class AnimationInspectorVC: UIViewController {
             let timeSinceFreeze = targetView.layer.convertTime(currentTime, from: nil) - pausedAt
             targetView.layer.beginTime = targetView.layer.beginTime + timeSinceFreeze
             targetView.layer.speed = speedSlider.value
-            pauseButton.setTitle("⏸  Pause", for: .normal)
+            pauseButton.setTitle("Pause", for: .normal)
             pauseButton.setTitleColor(UIColor.Phantom.vibrantOrange, for: .normal)
         } else {
             // Pause
@@ -333,7 +333,7 @@ internal final class AnimationInspectorVC: UIViewController {
             let pauseTime = targetView.layer.convertTime(CACurrentMediaTime(), from: nil)
             targetView.layer.speed       = 0
             targetView.layer.timeOffset  = pauseTime
-            pauseButton.setTitle("▶  Resume", for: .normal)
+            pauseButton.setTitle("Resume", for: .normal)
             pauseButton.setTitleColor(UIColor.Phantom.vibrantGreen, for: .normal)
         }
     }
@@ -349,7 +349,7 @@ internal final class AnimationInspectorVC: UIViewController {
         targetView.layer.speed = 1.0
         speedSlider.value = 1.0
         speedLabel.text = "1.00x"
-        pauseButton.setTitle("⏸  Pause", for: .normal)
+        pauseButton.setTitle("Pause", for: .normal)
         pauseButton.setTitleColor(UIColor.Phantom.vibrantOrange, for: .normal)
     }
 }
@@ -468,11 +468,11 @@ private final class AnimEntryCell: UITableViewCell {
         }
 
         let dur     = String(format: "%.2fs", entry.duration)
-        let repeat_ = entry.repeatCount == 0 ? "∞" : String(Int(entry.repeatCount)) + "×"
+        let repeat_ = entry.repeatCount == 0 ? "loop" : String(Int(entry.repeatCount)) + "x"
         detailLabel.text = "duration: \(dur)  repeat: \(repeat_)  fill: \(entry.fillMode)"
 
         let indent = String(repeating: "  ", count: entry.depth)
-        layerLabel.text = "\(indent)↑ \(entry.layerName)"
+        layerLabel.text = "\(indent)\(entry.layerName)"
     }
 }
 

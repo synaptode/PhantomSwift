@@ -94,7 +94,7 @@ struct ContentView: View {
                     HStack(spacing: 12) {
                         Image(systemName: "iphone.radiowaves.left.and.right")
                             .foregroundColor(.secondary)
-                        Text("Shake device  /  ⌘+⌃+Z in Simulator")
+                        Text("Shake device  /  Cmd+Ctrl+Z in Simulator")
                             .font(.caption)
                             .foregroundColor(.secondary)
                     }

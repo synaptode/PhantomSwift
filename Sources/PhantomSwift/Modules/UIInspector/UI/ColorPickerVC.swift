@@ -398,7 +398,7 @@ internal final class ColorPickerVC: UIViewController {
         onColorPicked?(currentColor, currentHex)
 
         let originalTitle = copyHexBtn.title(for: .normal)
-        copyHexBtn.setTitle("✓ Copied!", for: .normal)
+        copyHexBtn.setTitle("Copied!", for: .normal)
         copyHexBtn.setTitleColor(UIColor.Phantom.vibrantGreen, for: .normal)
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in
             self?.copyHexBtn.setTitle(originalTitle, for: .normal)

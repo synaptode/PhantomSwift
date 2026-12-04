@@ -41,7 +41,7 @@ internal final class ResponderChainVC: UIViewController {
         tableView.translatesAutoresizingMaskIntoConstraints = false
 
         let header = UILabel()
-        header.text = "  Selected View  →  UIApplication"
+        header.text = "  Selected View to UIApplication"
         header.font = .systemFont(ofSize: 11, weight: .medium)
         header.textColor = UIColor.white.withAlphaComponent(0.35)
         header.frame = CGRect(x: 0, y: 0, width: 0, height: 36)
@@ -58,19 +58,19 @@ internal final class ResponderChainVC: UIViewController {
 
     private func icon(for responder: UIResponder) -> String {
         switch responder {
-        case is UIApplication:         return "📱"
-        case is UIWindow:              return "⬜️"
-        case is UINavigationController: return "↗️"
-        case is UITabBarController:    return "▦"
-        case is UIViewController:      return "📋"
-        case is UIButton:              return "🔘"
-        case is UILabel:               return "📝"
-        case is UIImageView:           return "🖼"
-        case is UIScrollView:          return "📜"
-        case is UITextField:           return "⌨️"
-        case is UITextView:            return "⌨️"
-        case is UIView:                return "⬜️"
-        default:                       return "◇"
+        case is UIApplication:         return "iphone"
+        case is UIWindow:              return "macwindow"
+        case is UINavigationController: return "arrow.up.right.square"
+        case is UITabBarController:    return "square.grid.2x2"
+        case is UIViewController:      return "rectangle.stack"
+        case is UIButton:              return "capsule"
+        case is UILabel:               return "textformat"
+        case is UIImageView:           return "photo"
+        case is UIScrollView:          return "scroll"
+        case is UITextField:           return "keyboard"
+        case is UITextView:            return "keyboard"
+        case is UIView:                return "square"
+        default:                       return "circle"
         }
     }
 }
@@ -100,7 +100,7 @@ extension ResponderChainVC: UITableViewDataSource {
 private final class ResponderCell: UITableViewCell {
     static let reuseID = "ResponderCell"
 
-    private let iconLabel = UILabel()
+    private let iconLabel = UIImageView()
     private let nameLabel = UILabel()
     private let tagLabel = UILabel()
     private let lineView = UIView()
@@ -123,7 +123,9 @@ private final class ResponderCell: UITableViewCell {
         dotView.layer.borderWidth = 2
         dotView.translatesAutoresizingMaskIntoConstraints = false
 
-        iconLabel.font = .systemFont(ofSize: 16)
+        iconLabel.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 14, weight: .medium)
+        iconLabel.tintColor = PhantomTheme.shared.primaryColor
+        iconLabel.contentMode = .scaleAspectFit
         iconLabel.translatesAutoresizingMaskIntoConstraints = false
 
         nameLabel.font = .systemFont(ofSize: 13, weight: .medium)
@@ -147,6 +149,8 @@ private final class ResponderCell: UITableViewCell {
             dotView.heightAnchor.constraint(equalToConstant: 12),
             iconLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 54),
             iconLabel.centerYAnchor.constraint(equalTo: contentView.centerYAnchor),
+            iconLabel.widthAnchor.constraint(equalToConstant: 20),
+            iconLabel.heightAnchor.constraint(equalToConstant: 20),
             nameLabel.leadingAnchor.constraint(equalTo: iconLabel.trailingAnchor, constant: 10),
             nameLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
             nameLabel.centerYAnchor.constraint(equalTo: contentView.centerYAnchor, constant: -8),
@@ -156,9 +160,9 @@ private final class ResponderCell: UITableViewCell {
     }
 
     func configure(index: Int, name: String, icon: String, isStart: Bool, isEnd: Bool, isApplication: Bool) {
-        iconLabel.text = icon
+        iconLabel.image = UIImage(systemName: icon)
         nameLabel.text = name
-        tagLabel.text = isStart ? "SELECTED VIEW" : (isApplication ? "UIApplication" : "↑ next responder")
+        tagLabel.text = isStart ? "SELECTED VIEW" : (isApplication ? "UIApplication" : "next responder")
 
         let color: UIColor
         if isStart {

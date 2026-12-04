@@ -62,7 +62,7 @@ public final class PhantomSnapshotManager {
         }
         
         UserDefaults.standard.synchronize()
-        print("✅ [PhantomSwift] State restored from: \(snapshot.name)")
+        print("[PhantomSwift] State restored from: \(snapshot.name)")
     }
     
     public func getAllSnapshots() -> [PhantomSnapshot] {

@@ -121,7 +121,7 @@ internal final class MemoryDiffVC: UIViewController {
         deltaLabel.font          = UIFont.phantomMonospaced(size: 24, weight: .bold)
         deltaLabel.textColor     = UIColor.white.withAlphaComponent(0.3)
         deltaLabel.textAlignment = .center
-        deltaLabel.text          = "∆ —"
+        deltaLabel.text          = "Delta: —"
         deltaLabel.translatesAutoresizingMaskIntoConstraints = false
         headerCard.addSubview(deltaLabel)
 
@@ -246,7 +246,7 @@ internal final class MemoryDiffVC: UIViewController {
                 ? UIColor.Phantom.vibrantRed
                 : UIColor.Phantom.vibrantGreen
         } else {
-            deltaLabel.text      = "∆ —"
+            deltaLabel.text      = "Delta: —"
             deltaLabel.textColor = UIColor.white.withAlphaComponent(0.3)
         }
 

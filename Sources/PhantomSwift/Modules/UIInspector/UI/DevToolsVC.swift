@@ -125,7 +125,7 @@ internal final class DevToolsVC: UIViewController {
     private func applyLocalization(langCode: String) {
         UserDefaults.standard.set([langCode], forKey: "AppleLanguages")
         UserDefaults.standard.synchronize()
-        showToast("Language → '\(langCode)'. Restart to apply.")
+        showToast("Language set to '\(langCode)'. Restart to apply.")
     }
 
     private func applyRTL(_ enabled: Bool) {

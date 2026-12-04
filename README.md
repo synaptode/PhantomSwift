@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/synaptode/PhantomSwift/releases/tag/v1.3.0">
-    <img src="https://img.shields.io/badge/version-1.3.0-blue.svg?style=flat" alt="Version 1.3.0">
+  <a href="https://github.com/synaptode/PhantomSwift/releases/tag/v1.4.0">
+    <img src="https://img.shields.io/badge/version-1.4.0-blue.svg?style=flat" alt="Version 1.4.0">
   </a>
   <a href="https://github.com/synaptode/PhantomSwift/blob/master/LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-green.svg?style=flat" alt="MIT License">
@@ -30,7 +30,7 @@
 PhantomSwift is an open-source iOS debugging library for Swift developers.
 It provides network inspection, memory leak detection, UI hierarchy exploration,
 and 25+ diagnostic tools — all in a single zero-dependency package.
-Compatible with UIKit and SwiftUI, installable via SPM or CocoaPods, with a minimum runtime target of iOS 13 and a validated Swift 5.9+ toolchain.
+Compatible with UIKit and SwiftUI, installable via SPM or CocoaPods, with a minimum runtime target of iOS 15 and a validated Swift 5.9+ toolchain.
 </p>
 
 ---
@@ -43,20 +43,20 @@ Compatible with UIKit and SwiftUI, installable via SPM or CocoaPods, with a mini
 
 | | PhantomSwift | FLEX | Pulse | Netfox |
 |---|:---:|:---:|:---:|:---:|
-| **Zero dependencies** | ✅ | ✅ | ❌ | ✅ |
-| **`#if DEBUG` safe** | ✅ | ❌ | ❌ | ❌ |
-| **Network inspection** | ✅ | ✅ | ✅ | ✅ |
-| **3D view hierarchy** | ✅ | ✅ | ❌ | ❌ |
-| **Performance monitoring** | ✅ | ❌ | ❌ | ❌ |
-| **Request interception** | ✅ | ❌ | ❌ | ❌ |
-| **Bad network simulation** | ✅ | ❌ | ❌ | ❌ |
-| **Feature flags** | ✅ | ❌ | ❌ | ❌ |
-| **Remote WebSocket server** | ✅ | ❌ | ✅ | ❌ |
-| **Memory leak tracker** | ✅ | ✅ | ❌ | ❌ |
-| **Macro recorder** | ✅ | ❌ | ❌ | ❌ |
-| **Security audit** | ✅ | ❌ | ❌ | ❌ |
-| **Bug reporter** | ✅ | ❌ | ❌ | ❌ |
-| **Glassmorphic UI** | ✅ | ❌ | ✅ | ❌ |
+| **Zero dependencies** | Yes | Yes | - | Yes |
+| **`#if DEBUG` safe** | Yes | - | - | - |
+| **Network inspection** | Yes | Yes | Yes | Yes |
+| **3D view hierarchy** | Yes | Yes | - | - |
+| **Performance monitoring** | Yes | - | - | - |
+| **Request interception** | Yes | - | - | - |
+| **Bad network simulation** | Yes | - | - | - |
+| **Feature flags** | Yes | - | - | - |
+| **Remote WebSocket server** | Yes | - | Yes | - |
+| **Memory leak tracker** | Yes | Yes | - | - |
+| **Macro recorder** | Yes | - | - | - |
+| **Security audit** | Yes | - | - | - |
+| **Bug reporter** | Yes | - | - | - |
+| **Glassmorphic UI** | Yes | - | Yes | - |
 | **Module count** | **25** | ~8 | ~5 | 1 |
 
 ### Looking for an Alternative?
@@ -69,7 +69,7 @@ Compatible with UIKit and SwiftUI, installable via SPM or CocoaPods, with a mini
 
 - **Zero external dependencies** — built entirely with Apple frameworks
 - **`#if DEBUG` safe** — every file is wrapped; nothing ships to the App Store
-- **iOS 13+ runtime support** — with `#available` guards for newer APIs
+- **iOS 15+ runtime support** — with `#available` guards for newer APIs
 - **Swift 5.x aligned** — validated with Swift 5.9+ toolchains
 - **Glassmorphic UI** — premium dark theme with blur, shadows, and micro-animations
 - **Modular architecture** — enable or disable any module independently
@@ -189,7 +189,7 @@ Or add it to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/synaptode/PhantomSwift.git", from: "1.3.0")
+    .package(url: "https://github.com/synaptode/PhantomSwift.git", from: "1.4.0")
 ]
 ```
 
@@ -201,7 +201,7 @@ pod 'PhantomSwift', :configurations => ['Debug']
 
 > **Important:** Always add PhantomSwift to your **Debug** configuration only. All code is wrapped in `#if DEBUG`, but restricting the dependency ensures zero bytes in release builds.
 >
-> **Compatibility:** PhantomSwift supports **iOS 13.0+** at runtime. The current package manifest and CocoaPods spec are validated with **Swift 5.9+** toolchains, which keeps the library within the Swift 5 generation while matching the repo's actual build settings.
+> **Compatibility:** PhantomSwift supports **iOS 15.0+** at runtime. The current package manifest and CocoaPods spec are validated with **Swift 5.9+** toolchains, which keeps the library within the Swift 5 generation while matching the repo's actual build settings.
 
 ---
 
@@ -277,7 +277,7 @@ Both triggers can be configured via `config.triggers`.
 
 ## Modules in Detail
 
-### 📋 Dashboard
+### Dashboard
 
 The central hub for all PhantomSwift modules. A Niagara-style A→Z scrollable grid displays every available module with a glassmorphic card UI.
 
@@ -289,7 +289,7 @@ The dashboard provides quick access to all 25 modules. Each card shows the modul
 
 ---
 
-### 🌐 Network Trace
+### Network Trace
 
 Automatically captures all HTTP/HTTPS traffic via `URLProtocol` swizzling. Provides a detailed view of every request and response flowing through your app.
 
@@ -311,7 +311,7 @@ Automatically captures all HTTP/HTTPS traffic via `URLProtocol` swizzling. Provi
 
 ---
 
-### 🚧 Interceptor
+### Interceptor
 
 Create rules to intercept matching network requests. Supports multiple interception strategies to simulate various backend scenarios without modifying server code.
 
@@ -336,7 +336,7 @@ Create rules to intercept matching network requests. Supports multiple intercept
 
 ---
 
-### 📡 Bad Network Simulator
+### Bad Network Simulator
 
 Simulate poor network conditions to test your app’s resilience — no proxy tools or extra setup required.
 
@@ -358,7 +358,7 @@ All parameters (latency, throughput, packet loss) are individually adjustable wi
 
 ---
 
-### 📊 Network Waterfall
+### Network Waterfall
 
 Chrome DevTools-style waterfall timeline showing request durations and concurrency — a visual overview of how your network requests overlap in time.
 
@@ -375,7 +375,7 @@ Chrome DevTools-style waterfall timeline showing request durations and concurren
 
 ---
 
-### ⚡ Performance Monitor
+### Performance Monitor
 
 Real-time CPU, FPS, and RAM tracking with interactive timeline graphs. Spot performance bottlenecks as they happen.
 
@@ -393,7 +393,7 @@ Interactive timeline lets you scrub through the last 60 seconds of data. Anomali
 
 ---
 
-### 📝 Console Logger
+### Console Logger
 
 A priority-level logging system with tags, metadata, and full-text search. Replaces `print()` with structured, filterable output.
 
@@ -487,7 +487,7 @@ PhantomSwift provides a dedicated hybrid runtime inspector for `WKWebView` (SF S
 
 ---
 
-### 🔍 UI Inspector & 3D Hierarchy
+### UI Inspector & 3D Hierarchy
 
 Inspect any view in your app hierarchy — tap to select, view properties, constraints, and spatial relationships. The 3D exploded view provides an Xcode-style visualization of the entire view tree.
 
@@ -523,7 +523,7 @@ Inspect any view in your app hierarchy — tap to select, view properties, const
 
 ---
 
-### 🧠 Memory Leak Tracker & Graph
+### Memory Leak Tracker & Graph
 
 Automatic retain cycle detection with object lifecycle tracking. The memory graph visualizes object relationships to help identify where leaks occur.
 
@@ -546,7 +546,7 @@ Automatic retain cycle detection with object lifecycle tracking. The memory grap
 
 ---
 
-### 💾 Storage Inspector
+### Storage Inspector
 
 Browse and edit all local storage mechanisms from a single interface.
 
@@ -566,7 +566,7 @@ All edits are reflected immediately — no app restart needed.
 
 ---
 
-### 📈 Analytics Interceptor
+### Analytics Interceptor
 
 Intercept and inspect analytics events from any provider without modifying your analytics code.
 
@@ -589,7 +589,7 @@ Intercept and inspect analytics events from any provider without modifying your 
 
 ---
 
-### 🚩 Feature Flags
+### Feature Flags
 
 Runtime feature flag management with a beautiful grouped UI. Toggle features on-the-fly without recompilation.
 
@@ -617,7 +617,7 @@ if PhantomFeatureFlags.shared.isEnabled("new_onboarding") {
 
 ---
 
-### 🔒 Security Audit
+### Security Audit
 
 Comprehensive security analysis of your app’s runtime environment.
 
@@ -636,11 +636,11 @@ Comprehensive security analysis of your app’s runtime environment.
 | **Keychain Security** | Validates keychain access control settings |
 | **App Transport Security** | Checks ATS exceptions in Info.plist |
 
-Results are color-coded: 🟢 Pass, 🟡 Warning, 🔴 Fail — with remediation suggestions.
+Results are color-coded: Green = Pass, Yellow = Warning, Red = Fail — with remediation suggestions.
 
 ---
 
-### 🖼 Asset Inspector
+### Asset Inspector
 
 Audit image and video assets for memory optimization, sizing, and potential issues.
 
@@ -657,7 +657,7 @@ Audit image and video assets for memory optimization, sizing, and potential issu
 
 ---
 
-### 🌍 Environment Swapper
+### Environment Swapper
 
 Override device environment settings for testing — no need to physically move or change device settings.
 
@@ -676,7 +676,7 @@ Override device environment settings for testing — no need to physically move 
 
 ---
 
-### 🔬 Runtime Browser
+### Runtime Browser
 
 Browse Objective-C classes, methods, and properties at runtime — a powerful introspection tool for understanding third-party SDKs.
 
@@ -693,7 +693,7 @@ Browse Objective-C classes, methods, and properties at runtime — a powerful in
 
 ---
 
-### ⚠️ Layout Conflict Detector
+### Layout Conflict Detector
 
 Detects Auto Layout constraint conflicts in real-time and displays them in a clear, actionable format.
 
@@ -709,7 +709,7 @@ Detects Auto Layout constraint conflicts in real-time and displays them in a cle
 
 ---
 
-### 🔔 Push Notification Tester
+### Push Notification Tester
 
 Simulate and test push notifications locally without a backend or APNs configuration.
 
@@ -725,7 +725,7 @@ Simulate and test push notifications locally without a backend or APNs configura
 
 ---
 
-### 🔗 Deeplink Tester
+### Deeplink Tester
 
 Test URL schemes and universal links without leaving the app.
 
@@ -741,7 +741,7 @@ Test URL schemes and universal links without leaving the app.
 
 ---
 
-### 🖥 Remote WebSocket Server
+### Remote WebSocket Server
 
 Start a WebSocket server on the device. Connect from any WebSocket client (browser, Postman, custom tool) and query your app’s state in real time.
 
@@ -868,16 +868,13 @@ PhantomSwift.configure { config in
 
 | Requirement | Minimum |
 |-------------|---------|
-| iOS | 13.0+ |
+| iOS | 15.0+ |
 | Swift | 5.9+ |
 | Xcode | 15.0+ |
 | Dependencies | None |
 
 > **iOS Compatibility Notes:**
-> - **iOS 13+:** Core functionality uses SF Symbols directly with no emoji fallbacks.
-> - **iOS 13+:** Full SF Symbols, `UINavigationBarAppearance`, monospaced digit fonts.
-> - **iOS 13+:** Remote WebSocket Server requires `Network.framework` (`NWListener`).
-> - **iOS 14+:** OSLog bridge for unified logging.
+> - **iOS 15+:** Minimum deployment target with full SF Symbols, `UINavigationBarAppearance`, monospaced digit fonts, `Network.framework` (`NWListener`), and `OSLog` bridge support.
 >
 > **Swift Compatibility Notes:**
 > - **Swift 5.x:** PhantomSwift is maintained in the Swift 5 family.
@@ -905,7 +902,7 @@ Contributions are welcome! Please follow these guidelines:
 - Prefix public types with `Phantom`
 - Build UI programmatically — no storyboards or XIBs
 - Use `NSLayoutConstraint.activate([...])` for Auto Layout
-- Wrap iOS 13+ APIs in `if #available(iOS 13.0, *)`
+- Wrap iOS 16+ APIs in `if #available(iOS 16.0, *)` when targeting features above iOS 15
 
 ---
 

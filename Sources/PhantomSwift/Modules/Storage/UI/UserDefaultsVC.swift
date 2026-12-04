@@ -49,8 +49,9 @@ internal final class UserDefaultsVC: PhantomTableVC {
         let item = filteredItems[indexPath.row]
         
         cell.backgroundColor = .clear
-        let typeIcon = icon(for: item.value)
-        cell.textLabel?.text = "\(typeIcon) \(item.key)"
+        cell.imageView?.image = UIImage(systemName: symbolName(for: item.value))
+        cell.imageView?.tintColor = PhantomTheme.shared.primaryColor
+        cell.textLabel?.text = item.key
         cell.textLabel?.textColor = PhantomTheme.shared.textColor
         cell.textLabel?.font = UIFont.systemFont(ofSize: 13, weight: .bold)
         
@@ -115,13 +116,13 @@ internal final class UserDefaultsVC: PhantomTableVC {
         present(alert, animated: true)
     }
     
-    private func icon(for value: Any) -> String {
-        if value is String { return "📄" }
-        if value is Int || value is Double || value is Float { return "🔢" }
-        if value is Bool { return "🔘" }
-        if value is Data { return "📦" }
-        if value is [Any] || value is [AnyHashable: Any] { return "📁" }
-        return "❓"
+    private func symbolName(for value: Any) -> String {
+        if value is String { return "doc.text" }
+        if value is Int || value is Double || value is Float { return "number" }
+        if value is Bool { return "switch.2" }
+        if value is Data { return "shippingbox" }
+        if value is [Any] || value is [AnyHashable: Any] { return "folder" }
+        return "questionmark.circle"
     }
 }
 

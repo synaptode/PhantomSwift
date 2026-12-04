@@ -105,7 +105,7 @@ internal final class PhantomHARExporter {
         ]
 
         if let mockURL = request.mockoonRedirectedURL {
-            entry["comment"] = "Mockoon redirect → \(mockURL.absoluteString)"
+            entry["comment"] = "Mockoon redirect -> \(mockURL.absoluteString)"
         }
 
         return entry

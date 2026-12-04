@@ -214,7 +214,7 @@ internal final class AccessibilityAuditVC: UIViewController {
 
         let titleLabel = UILabel()
         if issues.isEmpty {
-            titleLabel.text = "✅ No accessibility issues found"
+            titleLabel.text = "No accessibility issues found"
             titleLabel.textColor = UIColor.Phantom.vibrantGreen
         } else {
             titleLabel.text = "\(issues.count) issue\(issues.count == 1 ? "" : "s") detected"

@@ -286,21 +286,21 @@ private final class CrashLogDetailVC: UIViewController {
 
     private func renderContent() {
         var text = """
-╔══════════════════════════════════════
-║  PHANTOM — CRASH REPORT
-╠══════════════════════════════════════
-║  Type:    \(entry.type.rawValue)
-║  Date:    \(CrashLogDetailVC.dateFormatter.string(from: entry.date))
-║  App v:   \(entry.appVersion)
-║  iOS:     \(entry.osVersion)
-╠══════════════════════════════════════
-║  REASON
-╚══════════════════════════════════════
+======================================
+PHANTOM - CRASH REPORT
+--------------------------------------
+Type:    \(entry.type.rawValue)
+Date:    \(CrashLogDetailVC.dateFormatter.string(from: entry.date))
+App v:   \(entry.appVersion)
+iOS:     \(entry.osVersion)
+--------------------------------------
+REASON
+======================================
 \(entry.reason)
 
-══════════════════════════════════════
+======================================
 CALL STACK
-══════════════════════════════════════\n
+======================================\n
 """
         text += entry.callStack.joined(separator: "\n")
         textView.text = text

@@ -99,7 +99,7 @@ public final class PhantomSwift {
         applyLaunchPlan(launchPlan)
         
         PhantomEventBus.shared.post(.appLaunched)
-        print("🚀 PhantomSwift launched in \(config.environment) environment.")
+        print("PhantomSwift launched in \(config.environment) environment.")
     }
     
     private func applyLaunchPlan(_ services: [PhantomLaunchService]) {

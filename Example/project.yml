@@ -5,7 +5,7 @@ targets:
   PhantomExample:
     type: application
     platform: iOS
-    deploymentTarget: "14.0"
+    deploymentTarget: "15.0"
     sources:
       - path: .
         excludes:
@@ -33,7 +33,7 @@ targets:
   PhantomExampleTests:
     type: bundle.unit-test
     platform: iOS
-    deploymentTarget: "14.0"
+    deploymentTarget: "15.0"
     sources:
       - path: PhantomExampleTests
     dependencies:
@@ -42,6 +42,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.phantomswift.ExampleTests
+        GENERATE_INFOPLIST_FILE: YES
 packages:
   PhantomSwift:
     path: ../

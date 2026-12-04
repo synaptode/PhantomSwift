@@ -185,10 +185,10 @@ internal final class LeakListVC: PhantomTableVC, PhantomEventObserver {
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
         if section == Section.critical.rawValue {
             let count = criticalLeaks.count
-            return count > 0 ? "🔴 CONFIRMED / CRITICAL (\(count))" : nil
+            return count > 0 ? "CONFIRMED / CRITICAL (\(count))" : nil
         } else {
             let count = potentialLeaks.count
-            return count > 0 ? "🟡 POTENTIAL (\(count))" : nil
+            return count > 0 ? "POTENTIAL (\(count))" : nil
         }
     }
 

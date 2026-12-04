@@ -112,7 +112,7 @@ internal final class PhantomDashboardVC: UIViewController {
             }
             var result = sections
             if !recentItems.isEmpty {
-                result.insert(AlphaSection(letter: "★", items: recentItems), at: 0)
+                result.insert(AlphaSection(letter: "RECENT", items: recentItems), at: 0)
             }
             return result
         }

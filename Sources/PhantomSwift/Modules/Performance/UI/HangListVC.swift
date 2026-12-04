@@ -16,9 +16,10 @@ internal final class HangListVC: PhantomTableVC {
         stack.spacing = 12
         stack.translatesAutoresizingMaskIntoConstraints = false
 
-        let icon = UILabel()
-        icon.text = "✅"
-        icon.font = .systemFont(ofSize: 48)
+        let icon = UIImageView(image: UIImage(systemName: "checkmark.circle"))
+        icon.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 44, weight: .regular)
+        icon.tintColor = UIColor.Phantom.vibrantGreen
+        icon.contentMode = .scaleAspectFit
 
         let title = UILabel()
         title.text = "No Hangs Detected"
@@ -142,7 +143,7 @@ private final class HangEventCell: UITableViewCell {
 
     // Icon
     private let iconContainer     = UIView()
-    private let iconLabel         = UILabel()
+    private let iconLabel         = UIImageView()
 
     // Top row: duration + badge
     private let topRow            = UIStackView()
@@ -199,8 +200,10 @@ private final class HangEventCell: UITableViewCell {
         iconContainer.translatesAutoresizingMaskIntoConstraints = false
         containerView.addSubview(iconContainer)
 
-        iconLabel.text  = "❄️"
-        iconLabel.font  = .systemFont(ofSize: 22)
+        iconLabel.image = UIImage(systemName: "snowflake")
+        iconLabel.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 20, weight: .medium)
+        iconLabel.tintColor = UIColor.Phantom.vibrantRed
+        iconLabel.contentMode = .scaleAspectFit
         iconLabel.setContentHuggingPriority(.required, for: .horizontal)
         iconLabel.translatesAutoresizingMaskIntoConstraints = false
         iconContainer.addSubview(iconLabel)
@@ -336,7 +339,7 @@ private final class HangEventCell: UITableViewCell {
         let screenName = hang.screenName
         screenLabel.text = "at \(screenName)"
 
-        timestampLabel.text = "🕒 \(HangEventCell.dateFormatter.string(from: hang.timestamp))"
+        timestampLabel.text = "\(HangEventCell.dateFormatter.string(from: hang.timestamp))"
 
         let color: UIColor
         let severity: String

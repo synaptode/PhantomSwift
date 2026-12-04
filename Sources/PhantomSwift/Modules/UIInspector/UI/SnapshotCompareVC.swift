@@ -82,8 +82,8 @@ internal final class SnapshotCompareVC: UIViewController {
         handleView.translatesAutoresizingMaskIntoConstraints = false
 
         // Arrow indicators
-        let arrowLeft = makeArrowLabel("◀")
-        let arrowRight = makeArrowLabel("▶")
+        let arrowLeft = makeArrowIcon("chevron.left")
+        let arrowRight = makeArrowIcon("chevron.right")
         handleView.addSubview(arrowLeft)
         handleView.addSubview(arrowRight)
         arrowLeft.translatesAutoresizingMaskIntoConstraints = false
@@ -183,12 +183,12 @@ internal final class SnapshotCompareVC: UIViewController {
         ])
     }
 
-    private func makeArrowLabel(_ text: String) -> UILabel {
-        let lbl = UILabel()
-        lbl.text = text
-        lbl.font = .systemFont(ofSize: 8, weight: .bold)
-        lbl.textColor = .white
-        return lbl
+    private func makeArrowIcon(_ systemName: String) -> UIImageView {
+        let img = UIImageView(image: UIImage(systemName: systemName))
+        img.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 8, weight: .bold)
+        img.tintColor = .white
+        img.contentMode = .scaleAspectFit
+        return img
     }
 
     // MARK: - Gestures
@@ -219,7 +219,7 @@ internal final class SnapshotCompareVC: UIViewController {
         afterImageView.image = snap
 
         captureButton.setTitle("  Refresh After", for: .normal)
-        hintLabel.text = "Drag the divider ← → to compare before & after"
+        hintLabel.text = "Drag the divider left or right to compare before & after"
 
         let gen = UIImpactFeedbackGenerator(style: .medium)
         gen.impactOccurred()

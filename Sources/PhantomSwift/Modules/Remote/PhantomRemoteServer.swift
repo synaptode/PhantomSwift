@@ -32,7 +32,7 @@ internal final class PhantomRemoteServer {
         do {
             listener = try NWListener(using: params, on: NWEndpoint.Port(rawValue: port) ?? 9876)
         } catch {
-            print("⚠️ [PhantomRemote] Failed to create listener: \(error)")
+            print("[PhantomRemote] Failed to create listener: \(error)")
             return
         }
 
@@ -40,10 +40,10 @@ internal final class PhantomRemoteServer {
             switch state {
             case .ready:
                 self?.isRunning = true
-                print("🌐 [PhantomRemote] Server ready on port \(port)")
+                print("[PhantomRemote] Server ready on port \(port)")
             case .failed(let err):
                 self?.isRunning = false
-                print("⚠️ [PhantomRemote] Server failed: \(err)")
+                print("[PhantomRemote] Server failed: \(err)")
                 self?.stop()
             case .cancelled:
                 self?.isRunning = false
@@ -114,7 +114,7 @@ internal final class PhantomRemoteServer {
             guard let self = self else { return }
 
             if let error = error {
-                print("⚠️ [PhantomRemote] Receive error: \(error)")
+                print("[PhantomRemote] Receive error: \(error)")
                 return
             }
 

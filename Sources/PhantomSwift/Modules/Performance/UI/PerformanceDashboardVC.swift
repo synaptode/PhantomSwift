@@ -151,7 +151,7 @@ internal final class PerformanceDashboardVC: UIViewController {
                                            icon: "trash.fill",
                                            color: UIColor.Phantom.neonAzure,
                                            action: #selector(clearCaches))
-        let diffRow  = makeMemoryActionRow(title: "Memory Diff →",
+        let diffRow  = makeMemoryActionRow(title: "Memory Diff",
                                            icon: "arrow.left.arrow.right",
                                            color: UIColor.Phantom.vibrantGreen,
                                            action: #selector(openMemoryDiff))

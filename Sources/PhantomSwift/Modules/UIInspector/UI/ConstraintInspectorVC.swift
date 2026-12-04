@@ -84,10 +84,10 @@ internal final class ConstraintInspectorVC: UIViewController {
         }
 
         sections = []
-        if !h.isEmpty { sections.append(("↔  Horizontal  (\(h.count))", h)) }
-        if !v.isEmpty { sections.append(("↕  Vertical  (\(v.count))", v)) }
-        if !d.isEmpty { sections.append(("⬜  Dimension  (\(d.count))", d)) }
-        if !o.isEmpty { sections.append(("•  Other  (\(o.count))", o)) }
+        if !h.isEmpty { sections.append(("Horizontal  (\(h.count))", h)) }
+        if !v.isEmpty { sections.append(("Vertical  (\(v.count))", v)) }
+        if !d.isEmpty { sections.append(("Dimension  (\(d.count))", d)) }
+        if !o.isEmpty { sections.append(("Other  (\(o.count))", o)) }
     }
 
     private func collectConstraints() -> [NSLayoutConstraint] {
@@ -221,7 +221,7 @@ internal final class ConstraintInspectorVC: UIViewController {
 
     func showCopyToast() {
         let toast = UILabel()
-        toast.text = "  ✓ Copied to Clipboard  "
+        toast.text = "  Copied to Clipboard  "
         toast.font = .systemFont(ofSize: 12, weight: .bold)
         toast.textColor = .white
         toast.backgroundColor = UIColor.Phantom.vibrantGreen.withAlphaComponent(0.95)

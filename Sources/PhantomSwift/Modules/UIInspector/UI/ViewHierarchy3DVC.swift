@@ -443,7 +443,7 @@ internal final class ViewHierarchy3DVC: UIViewController {
         handle.translatesAutoresizingMaskIntoConstraints = false
         inspectorPanel.addSubview(handle)
 
-        inspectorClose.setTitle("✕", for: .normal)
+        inspectorClose.setImage(UIImage(systemName: "xmark"), for: .normal)
         inspectorClose.titleLabel?.font = .systemFont(ofSize: 16, weight: .bold)
         inspectorClose.tintColor = UIColor.white.withAlphaComponent(0.5)
         inspectorClose.addTarget(self, action: #selector(closeInspector), for: .touchUpInside)
@@ -588,8 +588,8 @@ internal final class ViewHierarchy3DVC: UIViewController {
             path.insert(parent, at: 0)
         }
         
-        let breadcrumbStr = path.joined(separator: " › ")
-        return "🔗 \(breadcrumbStr)"
+        let breadcrumbStr = path.joined(separator: " > ")
+        return breadcrumbStr
     }
 
     @objc private func closeInspector() {

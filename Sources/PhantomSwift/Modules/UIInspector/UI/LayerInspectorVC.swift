@@ -27,9 +27,9 @@ private struct LayerPerf {
         }
         var icon: String {
             switch level {
-            case .expensive: return "🔴"
-            case .moderate:  return "🟡"
-            case .info:      return "🔵"
+            case .expensive: return "[HIGH]"
+            case .moderate:  return "[MED]"
+            case .info:      return "[INFO]"
             }
         }
     }
@@ -126,7 +126,7 @@ internal final class LayerInspectorVC: UIViewController {
         // 🔴 Off-screen rendering: shadow without rasterization
         if layer.shadowOpacity > 0 && !layer.shouldRasterize {
             warnings.append(.init(
-                text: "Shadow without rasterization → expensive off-screen pass",
+                text: "Shadow without rasterization causes expensive off-screen pass",
                 level: .expensive))
         }
 
@@ -234,10 +234,10 @@ internal final class LayerInspectorVC: UIViewController {
             text: "\(nodes.count) layers",
             color: UIColor.Phantom.neonAzure)
         let expLbl = makeScorePill(
-            text: "🔴 \(expensiveCount) expensive",
+            text: "\(expensiveCount) expensive",
             color: UIColor.Phantom.vibrantRed)
         let modLbl = makeScorePill(
-            text: "🟡 \(moderateCount) moderate",
+            text: "\(moderateCount) moderate",
             color: UIColor.Phantom.vibrantOrange)
 
         let stack = UIStackView(arrangedSubviews: [totalLbl, expLbl, modLbl])

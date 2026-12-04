@@ -250,7 +250,7 @@ private final class ConflictOverlayView: UIView {
 
             // Badge
             let badge = UILabel()
-            badge.text = " ⚠ "
+            badge.text = " ! "
             badge.font = .systemFont(ofSize: 9, weight: .black)
             badge.textColor = UIColor.Phantom.vibrantRed
             badge.backgroundColor = UIColor.Phantom.vibrantRed.withAlphaComponent(0.2)
@@ -272,7 +272,7 @@ private final class ConflictOverlayView: UIView {
 
         // Done button
         let doneBtn = UIButton(type: .system)
-        doneBtn.setTitle("✕ Close", for: .normal)
+        doneBtn.setTitle("Close", for: .normal)
         doneBtn.titleLabel?.font = .systemFont(ofSize: 12, weight: .black)
         doneBtn.tintColor = .white
         doneBtn.backgroundColor = UIColor.Phantom.vibrantRed

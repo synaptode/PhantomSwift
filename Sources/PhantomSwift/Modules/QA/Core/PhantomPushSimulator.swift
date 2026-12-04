@@ -35,7 +35,7 @@ internal struct PushTemplate: Codable, Identifiable {
             PushTemplate(
                 id: UUID(),
                 name: "Order Update",
-                title: "Your order is on the way! 🚀",
+                title: "Your order is on the way!",
                 body: "Estimated arrival: 15 minutes.",
                 subtitle: "Order #1234",
                 categoryIdentifier: "",
